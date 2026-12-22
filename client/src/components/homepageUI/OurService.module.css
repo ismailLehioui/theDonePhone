@@ -1,0 +1,134 @@
+.section {
+    padding: 64px 0;
+    background: var(--color-bg);
+}
+
+.container {
+    width: min(calc(100% - 3rem), 1160px);
+    margin: 0 auto;
+}
+
+.heading {
+    max-width: 680px;
+    margin: 0 0 2rem;
+    text-align: left;
+}
+
+.eyebrow {
+    color: var(--color-primary-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.heading h2 {
+    margin: 0.55rem 0 0.65rem;
+    color: var(--color-text);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.heading p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.card {
+    overflow: hidden;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    transition: border-color 180ms ease;
+}
+
+.card:hover {
+    border-color: var(--color-primary-border);
+}
+
+.imageLink {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-border-subtle);
+}
+
+.image {
+    object-fit: cover;
+    transition: transform 240ms ease;
+}
+
+.card:hover .image {
+    transform: scale(1.035);
+}
+
+.cardBody {
+    padding: 1.35rem 1.4rem 1.5rem;
+}
+
+.cardBody h3 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.cardBody p {
+    min-height: 4.5rem;
+    margin: 0.65rem 0 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+}
+
+.cardLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--color-primary-text-strong);
+    font-weight: 700;
+}
+
+.cardLink:hover {
+    color: var(--color-text-strong);
+}
+
+@media (max-width: 800px) {
+    .section {
+        padding: 44px 0;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .container {
+        width: min(calc(100% - 2rem), 1160px);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cardBody p {
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .image {
+        transition: none;
+    }
+}

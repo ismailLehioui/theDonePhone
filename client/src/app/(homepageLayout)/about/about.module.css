@@ -1,0 +1,459 @@
+.page {
+    padding: 3rem 0 0;
+    background: var(--color-footer-bg);
+}
+
+.container {
+    width: min(calc(100% - 3rem), 1160px);
+    margin: 0 auto;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding: clamp(2rem, 5vw, 4rem);
+    border: 1px solid var(--color-primary-soft);
+    border-radius: 1.25rem;
+    background: linear-gradient(120deg, var(--color-surface) 0%, var(--color-primary-softer) 58%, var(--color-primary-soft) 100%);
+    box-shadow: 0 1rem 2.5rem rgb(70 55 10 / 6%);
+}
+
+.heroCopy {
+    max-width: 640px;
+}
+
+.eyebrow {
+    color: var(--color-primary-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.heroCopy h1 {
+    margin: 0.8rem 0 1rem;
+    color: var(--color-text);
+    font-size: clamp(2.5rem, 5vw, 4.3rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+}
+
+.heroCopy h1 span {
+    color: var(--color-primary-text);
+}
+
+.heroDescription {
+    margin: 0 0 0.9rem;
+    color: var(--color-text-muted);
+    font-size: 1.03rem;
+    line-height: 1.7;
+}
+
+.heroDescription strong {
+    color: var(--color-text);
+}
+
+.heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.primaryAction,
+.secondaryAction {
+    display: inline-flex;
+    min-height: 3.1rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.55rem;
+    font-weight: 700;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.primaryAction {
+    color: var(--color-text);
+    background: var(--color-primary);
+}
+
+.primaryAction:hover {
+    color: var(--color-text);
+    background: var(--color-primary-hover);
+    transform: translateY(-1px);
+}
+
+.secondaryAction {
+    color: var(--color-text);
+    border-color: var(--color-border);
+    background: rgb(255 255 255 / 70%);
+}
+
+.secondaryAction:hover {
+    color: var(--color-text);
+    border-color: var(--color-warning);
+    background: var(--color-surface);
+}
+
+.heroVisual {
+    position: relative;
+    min-height: 390px;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--color-border-soft);
+}
+
+.heroImage {
+    object-fit: cover;
+    object-position: center;
+}
+
+.locationBadge {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    padding: 0.8rem 1rem;
+    border: 1px solid rgb(255 255 255 / 70%);
+    border-radius: 0.7rem;
+    color: var(--color-text-muted);
+    background: rgb(255 255 255 / 92%);
+    box-shadow: 0 0.5rem 1.5rem rgb(17 17 17 / 8%);
+    font-size: 0.85rem;
+}
+
+.locationBadge svg {
+    color: var(--color-primary-text);
+    font-size: 1.25rem;
+}
+
+.locationBadge span {
+    display: grid;
+    gap: 0.1rem;
+}
+
+.locationBadge strong {
+    color: var(--color-text);
+}
+
+.expertiseSection,
+.whySection,
+.gallerySection {
+    padding: 5.5rem 0 0;
+}
+
+.sectionHeading {
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.sectionHeading h2 {
+    margin: 0.55rem 0 0.65rem;
+    color: var(--color-text);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.sectionHeading p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 1.02rem;
+    line-height: 1.65;
+}
+
+.expertiseGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.expertiseCard {
+    padding: 1.65rem;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 1rem;
+    background: var(--color-surface);
+    box-shadow: 0 0.7rem 1.8rem rgb(17 17 17 / 4%);
+}
+
+.iconBadge,
+.advantageIcon {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    border-radius: 0.8rem;
+    color: var(--color-primary-text-strong);
+    background: var(--color-primary-light);
+    font-size: 1.25rem;
+}
+
+.expertiseCard h3 {
+    margin: 1rem 0 0.55rem;
+    color: var(--color-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.expertiseCard > p,
+.advantageCard p {
+    margin: 0;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+.deviceList {
+    display: grid;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+    list-style: none;
+}
+
+.deviceList li {
+    position: relative;
+    padding-left: 1.1rem;
+}
+
+.deviceList li::before {
+    position: absolute;
+    left: 0;
+    color: var(--color-primary-text);
+    content: "•";
+    font-weight: 700;
+}
+
+.whySection {
+    padding-bottom: 5.5rem;
+}
+
+.advantagesGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.advantageCard {
+    padding: 1.4rem;
+    border: 1px solid var(--color-primary-soft);
+    border-radius: 0.9rem;
+    background: var(--color-primary-softer);
+}
+
+.advantageCard h3 {
+    margin: 0.9rem 0 0.45rem;
+    color: var(--color-text);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.commitment {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    overflow: hidden;
+    border: 1px solid var(--color-primary-light);
+    border-radius: 1.1rem;
+    background: linear-gradient(120deg, var(--color-primary-soft), var(--color-primary-softer));
+}
+
+.commitmentMark {
+    display: grid;
+    width: clamp(5rem, 10vw, 8rem);
+    height: clamp(5rem, 10vw, 8rem);
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-primary-border);
+    border-radius: 50%;
+    color: var(--color-primary-text);
+    background: rgb(255 255 255 / 70%);
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    font-weight: 700;
+}
+
+.commitmentCopy {
+    max-width: 760px;
+}
+
+.commitmentCopy h2 {
+    margin: 0.55rem 0 0.7rem;
+    color: var(--color-text);
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.14;
+}
+
+.commitmentCopy p {
+    margin: 0 0 1rem;
+    color: var(--color-text-muted);
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+.commitmentCopy > strong {
+    display: block;
+    color: var(--color-text);
+}
+
+.signature {
+    display: block;
+    margin-top: 0.45rem;
+    color: var(--color-primary-text);
+    font-weight: 700;
+}
+
+.galleryGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.galleryCard {
+    overflow: hidden;
+    margin: 0;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 0.9rem;
+    background: var(--color-surface);
+}
+
+.galleryImageFrame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-border-soft);
+}
+
+.galleryImage {
+    object-fit: cover;
+    transition: transform 200ms ease;
+}
+
+.galleryCard:hover .galleryImage {
+    transform: scale(1.035);
+}
+
+.galleryCard figcaption {
+    padding: 0.85rem 1rem;
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.blogSection {
+    margin-top: 5.5rem;
+    background: var(--color-surface);
+}
+
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible {
+    outline: 3px solid var(--color-primary-text);
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(250px, 0.8fr);
+        gap: 2rem;
+        padding: 2rem;
+    }
+
+    .heroVisual {
+        min-height: 320px;
+    }
+
+    .advantagesGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .container {
+        width: min(calc(100% - 2rem), 1160px);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .heroVisual {
+        min-height: min(70vw, 360px);
+    }
+
+    .expertiseSection,
+    .whySection,
+    .gallerySection {
+        padding-top: 4rem;
+    }
+
+    .expertiseGrid,
+    .galleryGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .whySection {
+        padding-bottom: 4rem;
+    }
+
+    .commitment {
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+
+    .commitmentMark {
+        width: 4.2rem;
+        height: 4.2rem;
+        font-size: 1.35rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .page {
+        padding-top: 1.5rem;
+    }
+
+    .hero {
+        padding: 1.25rem;
+    }
+
+    .heroActions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .expertiseGrid,
+    .advantagesGrid,
+    .galleryGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .commitment {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .primaryAction,
+    .secondaryAction,
+    .galleryImage {
+        transition: none;
+    }
+}

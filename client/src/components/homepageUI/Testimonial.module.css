@@ -1,0 +1,224 @@
+.section {
+    padding: 64px 0;
+    background: var(--color-bg);
+}
+
+.container {
+    max-width: 1180px;
+}
+
+.sectionHeader {
+    max-width: 680px;
+    margin: 0 auto 28px;
+    text-align: center;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--color-primary-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.description {
+    margin: 12px 0 0;
+    color: var(--color-text-muted);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.swiper {
+    padding: 12px 10px 48px;
+}
+
+.slide {
+    height: auto;
+}
+
+.reviewCard {
+    position: relative;
+    display: flex;
+    height: 100%;
+    min-height: 240px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    padding: 26px;
+    box-shadow: 0 14px 34px -22px rgb(32 29 21 / 35%);
+}
+
+.quoteMark {
+    position: absolute;
+    top: 4px;
+    right: 20px;
+    color: rgba(255, 196, 0, 0.28);
+    font-family: Georgia, serif;
+    font-size: 92px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.reviewTopic {
+    z-index: 1;
+    align-self: flex-start;
+    color: var(--color-primary-text);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: capitalize;
+}
+
+.reviewText {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 22px 0 26px;
+    color: var(--color-text);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+}
+
+.reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    border-top: 1px solid var(--color-border-subtle);
+    padding-top: 18px;
+}
+
+.reviewerAvatar {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 auto;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.reviewerDetails {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.reviewerDetails strong {
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.reviewerDetails span {
+    color: var(--color-text-subtle);
+    font-size: 13px;
+}
+
+.stateMessage {
+    max-width: 700px;
+    margin: 0;
+    background: transparent;
+    padding: 16px 0;
+}
+
+.skeletonGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.skeletonCard {
+    display: flex;
+    min-height: 240px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    padding: 26px;
+}
+
+.skeletonAvatar,
+.skeletonLine,
+.skeletonParagraph {
+    display: block;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+.skeletonAvatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.skeletonLine {
+    width: 56%;
+    height: 14px;
+}
+
+.skeletonLineShort {
+    width: 32%;
+}
+
+.skeletonParagraph {
+    width: 100%;
+    height: 90px;
+}
+
+.swiper :global(.swiper-pagination-bullet-active) {
+    background: var(--color-warning);
+}
+
+.swiper :global(.swiper-button-next),
+.swiper :global(.swiper-button-prev) {
+    color: var(--color-primary-text);
+}
+
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .section {
+        padding: 44px 0;
+    }
+
+    .sectionHeader {
+        margin-bottom: 22px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .reviewCard {
+        min-height: 250px;
+        padding: 24px;
+    }
+
+    .skeletonGrid {
+        grid-template-columns: 1fr;
+    }
+}

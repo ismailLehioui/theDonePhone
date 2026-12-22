@@ -1,0 +1,151 @@
+.panel {
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    padding: 20px;
+}
+
+.header {
+    margin-bottom: 16px;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--color-primary-text);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.header h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.articleLink {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    align-items: center;
+    gap: 11px;
+    color: inherit;
+}
+
+.articleLink:hover strong {
+    color: var(--color-primary-text-strong);
+}
+
+.thumbnail,
+.thumbnailPlaceholder {
+    width: 68px;
+    height: 68px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-alt);
+}
+
+.thumbnail {
+    object-fit: cover;
+}
+
+.thumbnailPlaceholder {
+    display: grid;
+    place-items: center;
+    color: var(--color-primary-text);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.articleInfo {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+}
+
+.articleInfo strong {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    transition: color 150ms ease;
+}
+
+.articleInfo time {
+    color: var(--color-text-muted);
+    font-size: 10px;
+}
+
+.message {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.skeleton {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    align-items: center;
+    gap: 11px;
+}
+
+.skeleton > span {
+    width: 68px;
+    height: 68px;
+    border-radius: var(--radius-sm);
+}
+
+.skeleton > div {
+    display: grid;
+    gap: 8px;
+}
+
+.skeleton > div span {
+    height: 10px;
+    border-radius: var(--radius-sm);
+}
+
+.skeleton > span,
+.skeleton > div span {
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+.skeleton > div span:last-child {
+    width: 65%;
+}
+
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .panel {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .articleInfo strong,
+    .skeleton > span,
+    .skeleton > div span {
+        animation: none;
+        transition: none;
+    }
+}

@@ -1,0 +1,510 @@
+.page {
+    min-height: 60vh;
+    background: var(--color-bg);
+}
+
+.catalogue {
+    padding-top: 24px;
+    padding-bottom: 84px;
+}
+
+.catalogueTitle {
+    margin: 0 0 18px;
+    color: var(--color-text);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.catalogueLayout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    align-items: start;
+    gap: 26px;
+}
+
+.filterPanel {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    padding: 20px;
+    box-shadow: 0 8px 26px rgba(17, 17, 17, 0.04);
+}
+
+/* desktop: the filter panel stays in view while the products scroll */
+@media (min-width: 901px) {
+    .filterPanel {
+        position: sticky;
+        top: 96px;
+        align-self: start;
+        /* stop alongside the last row of products, not down by the pagination/footer
+           (= pagination block: 30px margin + 32px control) */
+        margin-bottom: 62px;
+    }
+}
+
+/* desktop: a light column instead of a boxed card */
+@media (min-width: 901px) {
+    .filterPanel {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .filterBlock h3 {
+        color: var(--color-text-subtle) !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .optionCount {
+        min-width: 0 !important;
+        border: 0 !important;
+        padding: 0 !important;
+        color: var(--color-text-subtle) !important;
+    }
+
+    .optionList .optionActive {
+        background: none !important;
+        font-weight: 600 !important;
+    }
+
+    .optionList .optionActive span:first-child {
+        border-bottom: 2px solid var(--color-primary);
+    }
+}
+
+.filterBlock {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.filterBlock:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.filterBlock h3 {
+    margin: 0 0 8px;
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.optionList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.optionList button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    padding: 5px 8px;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 140ms ease;
+}
+
+.optionList button:hover {
+    background: var(--color-footer-bg);
+}
+
+.optionList .optionActive {
+    background: var(--color-primary-soft);
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.optionCount {
+    min-width: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    padding: 1px 8px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.optionHint {
+    padding: 7px 8px;
+    color: var(--color-text-subtle);
+    font-size: 13px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chips button {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    padding: 5px 12px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.chips .chipActive {
+    border-color: var(--color-text);
+    background: var(--color-text);
+    color: var(--color-on-dark);
+}
+
+.filterHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.filterHeading > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.filterHeading :global(.anticon) {
+    color: var(--color-primary-text);
+    font-size: 17px;
+}
+
+.filterHeading h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.filterFields {
+    display: flex;
+    flex-direction: column;
+}
+
+.mobileFilterToggle {
+    display: none;
+}
+
+.resetLink {
+    border: 0;
+    background: transparent;
+    color: var(--color-primary-text-strong);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.priceInput {
+    width: 100%;
+}
+
+.priceInput :global(.ant-input-number) {
+    min-height: 42px;
+    border-color: var(--color-border-neutral) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+.priceInput:hover :global(.ant-input-number) {
+    border-color: var(--color-primary-border) !important;
+}
+
+.priceInput :global(.ant-input-number-focused) {
+    border-color: var(--color-warning) !important;
+    box-shadow: 0 0 0 2px rgba(255, 196, 0, 0.12) !important;
+}
+
+.priceRange {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-subtle);
+}
+
+.priceInput {
+    min-width: 0;
+}
+
+.priceInput :global(.ant-input-number-input) {
+    height: 40px;
+}
+
+.results {
+    min-width: 0;
+}
+
+.resultsToolbar {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--color-divider);
+    border-radius: 12px;
+    background: var(--color-surface);
+    padding: 8px 14px;
+}
+
+.resultsCount {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--color-text-subtle);
+    font-size: 13px;
+}
+
+.resultsCount strong {
+    color: var(--color-text);
+    font-size: 17px;
+}
+
+.sortControl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-subtle);
+    font-size: 12px;
+}
+
+.sortControl :global(.ant-select) {
+    min-width: 160px;
+}
+
+.sortControl :global(.ant-select-selector) {
+    border-color: transparent !important;
+    background: var(--color-bg) !important;
+    font-weight: 600;
+}
+
+.productGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.emptyState {
+    display: flex;
+    min-height: 310px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    padding: 32px 18px;
+}
+
+.emptyState :global(.ant-empty-description) {
+    max-width: 360px;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+.emptyActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.emptyReset,
+.emptyContact {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--color-primary-light);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    padding: 0 13px;
+    color: var(--color-primary-text-strong);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.emptyContact {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-text-strong);
+}
+
+.emptyReset:hover {
+    border-color: var(--color-warning);
+    color: var(--color-text-strong);
+}
+
+.emptyContact:hover {
+    background: var(--color-primary-hover);
+    color: var(--color-text-strong);
+}
+
+.skeletonCard {
+    overflow: hidden;
+    border: 1px solid var(--color-divider);
+    border-radius: 13px;
+    background: var(--color-surface);
+}
+
+.skeletonImage {
+    height: 210px;
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+.skeletonBody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+}
+
+.skeletonLine,
+.skeletonLineShort,
+.skeletonPrice {
+    height: 13px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+.skeletonLine {
+    width: 65%;
+}
+
+.skeletonLineShort {
+    width: 40%;
+}
+
+.skeletonPrice {
+    width: 55%;
+    height: 20px;
+}
+
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (max-width: 1100px) {
+    .productGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .catalogueLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .filterFields {
+        display: none;
+    }
+
+    .filterFieldsOpen {
+        display: flex;
+    }
+
+    .mobileFilterToggle {
+        display: inline-flex;
+        min-height: 34px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--color-border);
+        border-radius: 7px;
+        background: var(--color-surface);
+        padding: 0 11px;
+        color: var(--color-primary-text-strong);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 650;
+    }
+}
+
+@media (max-width: 650px) {
+    .catalogue {
+        padding-top: 20px;
+        padding-bottom: 58px;
+    }
+
+    .catalogueTitle {
+        margin-bottom: 14px;
+        font-size: 22px;
+    }
+
+    .filterPanel {
+        display: flex;
+        padding: 16px;
+    }
+
+    .resultsToolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .sortControl {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .sortControl :global(.ant-select) {
+        min-width: 0;
+        flex: 1;
+        max-width: 210px;
+    }
+
+    .productGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .skeletonImage {
+        height: 155px;
+    }
+}
+
+@media (max-width: 380px) {
+    .productGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+    .productGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
