@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRightOutlined, PhoneOutlined } from '@ant-design/icons';
 import styles from './NeedContact.module.css';
+import { BRAND } from '@/constants/brand';
 
 const NeedContact = () => (
     <section className={styles.section} aria-labelledby="contact-cta-title">
@@ -9,7 +10,7 @@ const NeedContact = () => (
                 <span className={styles.eyebrow}>Nous sommes là pour vous aider</span>
                 <h2 id="contact-cta-title">Un appareil à réparer ?</h2>
                 <p>
-                    Contactez DONE TECH pour parler de votre besoin ou prendre rendez-vous.
+                    Contactez {BRAND.name} pour parler de votre besoin ou prendre rendez-vous.
                 </p>
             </div>
             <div className={styles.actions}>
@@ -17,9 +18,9 @@ const NeedContact = () => (
                     Prendre rendez-vous
                     <ArrowRightOutlined aria-hidden="true" />
                 </Link>
-                <a href="tel:+21652548570" className={styles.phoneAction}>
+                <a href={BRAND.phoneLink} className={styles.phoneAction}>
                     <PhoneOutlined aria-hidden="true" />
-                    52 548 570
+                    {BRAND.phone}
                 </a>
             </div>
         </div>

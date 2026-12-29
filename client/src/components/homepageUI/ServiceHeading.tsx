@@ -6,6 +6,7 @@ import {
 } from '@ant-design/icons';
 import Link from 'next/link';
 import styles from './ServiceHeading.module.css';
+import { BRAND } from '@/constants/brand';
 
 const shortcuts = [
     {
@@ -22,14 +23,14 @@ const shortcuts = [
     },
     {
         title: 'Conseil en boutique',
-        description: 'Contactez DONE TECH directement.',
+        description: `Contactez ${BRAND.name} directement.`,
         href: '/contact',
         icon: <CustomerServiceOutlined aria-hidden="true" />,
     },
 ];
 
 const ServiceHeading = () => (
-    <section className={styles.section} aria-label="Découvrir les services DONE TECH">
+    <section className={styles.section} aria-label={`Découvrir les services ${BRAND.name}`}>
         <div className={styles.grid}>
             {shortcuts.map((item) => (
                 <Link href={item.href} className={styles.card} key={item.title}>

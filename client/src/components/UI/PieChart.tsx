@@ -2,10 +2,11 @@
 import { memo } from 'react';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, type ChartOptions } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
+import { colors } from '@/styles/theme';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-const COLORS = ['#ffc400', '#171717', '#8a8780', '#ffd84d', '#e63946'];
+const COLORS = [colors.primary, colors.text, colors.textSubtle, colors.primaryLight, colors.danger];
 const options: ChartOptions<'doughnut'> = {
     responsive: true,
     maintainAspectRatio: false,
@@ -20,7 +21,7 @@ const PieChart = ({ items }: { items: { label: string; count: number }[] }) => (
             options={options}
             data={{
                 labels: items.map((item) => item.label),
-                datasets: [{ label: 'Réparations', data: items.map((item) => item.count), backgroundColor: COLORS, borderColor: '#fff', borderWidth: 2 }],
+                datasets: [{ label: 'Réparations', data: items.map((item) => item.count), backgroundColor: COLORS, borderColor: colors.surface, borderWidth: 2 }],
             }}
         />
     </div>

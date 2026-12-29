@@ -18,6 +18,7 @@ import { ImportDraft, ImportProductPayload } from "@/types/productImport";
 import {
     CSV_TEMPLATE, fetchPhone, loadPhoneIndex, matchOne, parseCsvNames, phoneToDraft, PhoneMatch, searchPhones,
 } from "@/utils/techApi";
+import { colors } from '@/styles/theme';
 
 const MAX_LINES = 200;
 
@@ -32,9 +33,9 @@ const stickyBar: React.CSSProperties = {
     margin: "12px -12px -12px",
     padding: "10px 12px calc(10px + env(safe-area-inset-bottom))",
     borderTop: "1px solid var(--color-border-soft)",
-    background: "rgb(255 255 255 / 96%)",
+    background: "rgb(var(--color-surface-rgb) / 96%)",
     backdropFilter: "blur(8px)",
-    boxShadow: "0 -8px 18px -14px rgb(32 29 21 / 35%)",
+    boxShadow: "0 -8px 18px -14px rgb(var(--color-text-rgb) / 35%)",
 };
 const IMPORT_CHUNK = 5;
 const DETAIL_CONCURRENCY = 4;
@@ -556,7 +557,7 @@ const ProductImporterPage = () => {
                     >
                         {(importing || progress.total > 0) && (
                             <div className="mb-3">
-                                <Progress percent={progress.total ? Math.round((progress.done / progress.total) * 100) : 0} status={importing ? "active" : "normal"} strokeColor="#171717" />
+                                <Progress percent={progress.total ? Math.round((progress.done / progress.total) * 100) : 0} status={importing ? "active" : "normal"} strokeColor={colors.text} />
                                 <Space wrap>
                                     <Tag color="green">{counts.created} importé(s)</Tag>
                                     <Tag color="orange">{counts.duplicate} doublon(s) bloqué(s)</Tag>

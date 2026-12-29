@@ -14,10 +14,11 @@ import {
     STORE_MAPS_URL,
 } from '@/constants/store';
 import styles from './ContactUs.module.css';
+import { BRAND } from '@/constants/brand';
 
-const PHONE_DISPLAY = '+216 52 548 570';
-const PHONE_LINK = 'tel:+21652548570';
-const WHATSAPP_NUMBER = '21652548570';
+const PHONE_DISPLAY = BRAND.phoneIntl;
+const PHONE_LINK = BRAND.phoneLink;
+const WHATSAPP_NUMBER = BRAND.whatsapp;
 
 const channels = [
     {
@@ -51,7 +52,7 @@ const ContactUs = () => {
 
         const formData = new FormData(event.currentTarget);
         const message = [
-            'Bonjour DONE TECH,',
+            `Bonjour ${BRAND.name},`,
             `Je m'appelle ${formData.get('name')}.`,
             formData.get('phone') ? `Mon téléphone : ${formData.get('phone')}.` : '',
             `Objet : ${formData.get('subject')}.`,

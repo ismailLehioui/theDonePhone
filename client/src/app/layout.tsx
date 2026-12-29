@@ -4,10 +4,12 @@ import './globals.css'
 import type { Metadata } from 'next'
 // One font for the whole app (public site and dashboard): Inter, self-hosted by Next.
 import { shopFont } from '@/utils/fonts'
+import { tokensCss } from '@/styles/theme'
+import { BRAND } from '@/constants/brand';
 
 export const metadata: Metadata = {
-  title: 'DONE TECH',
-  description: 'DONE TECH - Vente, échange, accessoires, réparation de smartphones, tablettes, PC et Mac',
+  title: BRAND.name,
+  description: `${BRAND.name} - Vente, échange, accessoires, réparation de smartphones, tablettes, PC et Mac`,
 }
 
 export default function RootLayout({
@@ -17,6 +19,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr">
+      <head>
+        {/* Design tokens as CSS variables, generated from src/styles/theme.ts */}
+        <style dangerouslySetInnerHTML={{ __html: tokensCss }} />
+      </head>
       <body className={shopFont.variable}>
         <Providers>
           {children}

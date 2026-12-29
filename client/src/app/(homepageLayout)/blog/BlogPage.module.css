@@ -13,7 +13,7 @@
     overflow: hidden;
     border-bottom: 1px solid var(--color-primary-soft);
     background:
-        radial-gradient(circle at 88% 8%, rgba(255, 213, 58, 0.24), transparent 26rem),
+        radial-gradient(circle at 88% 8%, rgb(var(--color-primary-rgb) / 24%), transparent 26rem),
         linear-gradient(120deg, var(--color-primary-softer) 0%, var(--color-primary-soft) 100%);
     padding: 28px 0 56px;
 }
@@ -24,7 +24,7 @@
     bottom: -180px;
     width: 360px;
     height: 360px;
-    border: 1px solid rgba(208, 166, 35, 0.16);
+    border: 1px solid rgb(var(--color-primary-rgb) / 16%);
     border-radius: 50%;
     content: "";
     pointer-events: none;
@@ -97,11 +97,11 @@
 }
 
 .searchPanel {
-    border: 1px solid rgba(222, 203, 140, 0.7);
+    border: 1px solid rgb(var(--color-primary-rgb) / 70%);
     border-radius: var(--radius-xl);
-    background: rgba(255, 255, 255, 0.88);
+    background: rgb(var(--color-surface-rgb) / 88%);
     padding: 24px;
-    box-shadow: 0 16px 40px rgba(67, 55, 19, 0.08);
+    box-shadow: 0 16px 40px rgb(var(--color-text-rgb) / 8%);
 }
 
 .searchPanel label {
@@ -127,7 +127,7 @@
 
 .searchField:focus-within {
     border-color: var(--color-warning);
-    box-shadow: 0 0 0 3px rgba(242, 202, 71, 0.2);
+    box-shadow: 0 0 0 3px rgb(var(--color-primary-rgb) / 20%);
 }
 
 .searchField input {
@@ -203,7 +203,7 @@
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-xl);
     background: var(--color-surface);
-    box-shadow: 0 12px 38px rgba(20, 20, 20, 0.07);
+    box-shadow: 0 12px 38px rgb(var(--color-text-rgb) / 7%);
 }
 
 .featuredImage,
@@ -232,9 +232,9 @@
     position: absolute;
     top: 18px;
     left: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid rgb(var(--color-surface-rgb) / 40%);
     border-radius: var(--radius-pill);
-    background: rgba(24, 23, 19, 0.82);
+    background: rgb(var(--color-text-rgb) / 82%);
     padding: 7px 12px;
     color: var(--color-primary-hover);
     font-size: 11px;
@@ -349,13 +349,13 @@
     border: 1px solid var(--color-border-soft);
     border-radius: 15px;
     background: var(--color-surface);
-    box-shadow: 0 8px 24px rgba(20, 20, 20, 0.05);
+    box-shadow: 0 8px 24px rgb(var(--color-text-rgb) / 5%);
     transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .articleCard:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(20, 20, 20, 0.09);
+    box-shadow: 0 14px 30px rgb(var(--color-text-rgb) / 9%);
 }
 
 .cardImage {

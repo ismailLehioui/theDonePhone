@@ -9,7 +9,7 @@ const ErrorPage = () => {
             align="middle"
             style={{
                 height: "100vh",
-                color: "red",
+                color: "var(--color-error)",
             }}
         >
             <h1>Something Went Wrong!</h1>

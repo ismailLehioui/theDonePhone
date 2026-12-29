@@ -15,6 +15,7 @@ import {
     type ChartOptions,
 } from 'chart.js';
 import { Chart } from 'react-chartjs-2';
+import { colors } from '@/styles/theme';
 
 ChartJS.register(BarController, LineController, CategoryScale, LinearScale, BarElement, LineElement, PointElement, Tooltip, Legend);
 
@@ -40,8 +41,8 @@ const BarChart = ({ monthly }: { monthly: { key: string; revenue: number; repair
     const data: ChartData<'bar' | 'line'> = {
         labels: monthly.map((month) => monthLabel(month.key)),
         datasets: [
-            { type: 'bar', label: 'Revenus encaissés (DT)', data: monthly.map((m) => m.revenue), backgroundColor: '#ffc400', borderRadius: 6, yAxisID: 'y' },
-            { type: 'line', label: 'Nouvelles réparations', data: monthly.map((m) => m.repairs), borderColor: '#171717', backgroundColor: '#171717', tension: 0.3, yAxisID: 'y1' },
+            { type: 'bar', label: 'Revenus encaissés (DT)', data: monthly.map((m) => m.revenue), backgroundColor: colors.primary, borderRadius: 6, yAxisID: 'y' },
+            { type: 'line', label: 'Nouvelles réparations', data: monthly.map((m) => m.repairs), borderColor: colors.text, backgroundColor: colors.text, tension: 0.3, yAxisID: 'y1' },
         ],
     };
     return <Chart type="bar" options={options} data={data} />;

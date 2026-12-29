@@ -1,6 +1,8 @@
-/** DONE TECH 2 shop location (from its Google Maps page). */
+import { BRAND } from './brand';
+
+/** Shop location (from its Google Maps page). */
 export const STORE_LOCATION = {
-    name: "DONE TECH 2",
+    name: BRAND.name,
     address: "Yasser Arafet, rond-point mosquée Errahmen, Sahloul, Sousse",
     lat: 35.835909,
     lng: 10.5949996,

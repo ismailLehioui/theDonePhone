@@ -1,11 +1,12 @@
 import { CustomerServiceOutlined, SafetyCertificateOutlined, ShopOutlined, ToolOutlined } from '@ant-design/icons';
 import styles from './HomeSections.module.css';
+import { BRAND } from '@/constants/brand';
 
 const items = [
     { icon: <SafetyCertificateOutlined aria-hidden="true" />, title: 'Produits contrôlés', text: 'Neuf et occasion vérifiés' },
     { icon: <ToolOutlined aria-hidden="true" />, title: 'Réparation rapide', text: 'Diagnostic en boutique' },
-    { icon: <ShopOutlined aria-hidden="true" />, title: 'Boutique à Sahloul', text: 'Retrait et paiement sur place' },
-    { icon: <CustomerServiceOutlined aria-hidden="true" />, title: 'Conseil', text: '+216 52 548 570' },
+    { icon: <ShopOutlined aria-hidden="true" />, title: `Boutique à ${BRAND.area}`, text: 'Retrait et paiement sur place' },
+    { icon: <CustomerServiceOutlined aria-hidden="true" />, title: 'Conseil', text: BRAND.phoneIntl },
 ];
 
 const TrustStrip = () => (

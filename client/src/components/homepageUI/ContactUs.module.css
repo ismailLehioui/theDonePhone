@@ -65,7 +65,7 @@
 
 .channel:hover {
     border-color: var(--color-border);
-    box-shadow: 0 10px 26px -18px rgb(23 23 23 / 40%);
+    box-shadow: 0 10px 26px -18px rgb(var(--color-text-rgb) / 40%);
     color: var(--color-text);
 }
 

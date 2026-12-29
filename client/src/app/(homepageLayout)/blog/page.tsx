@@ -19,6 +19,7 @@ import { useDebounced } from '@/redux/hooks';
 import { useBlogsQuery } from '@/redux/api/blogApi';
 import type { IMeta } from '@/types';
 import styles from './BlogPage.module.css';
+import { BRAND } from '@/constants/brand';
 
 type BlogArticle = {
     id: string;
@@ -47,7 +48,7 @@ const ArticleMeta = ({ article }: { article: BlogArticle }) => {
             )}
             <span>
                 <UserOutlined aria-hidden="true" />
-                {article.user?.name || 'DONE TECH'}
+                {article.user?.name || BRAND.name}
             </span>
         </div>
     );
@@ -90,11 +91,11 @@ const BlogPage = () => {
                         <div className={styles.heroCopy}>
                             <span className={styles.eyebrow}>Conseils & actualités</span>
                             <h1>
-                                Le journal <span>DONE TECH</span>
+                                Le journal <span>{BRAND.name}</span>
                             </h1>
                             <p>
                                 Des conseils utiles, des idées pratiques et les actualités
-                                de votre boutique technologique à Sahloul.
+                                de votre boutique technologique à {BRAND.area}.
                             </p>
                         </div>
 
@@ -129,7 +130,7 @@ const BlogPage = () => {
                 <div className={styles.container}>
                     <header className={styles.sectionHeading}>
                         <div>
-                            <span className={styles.sectionEyebrow}>Le blog DONE TECH</span>
+                            <span className={styles.sectionEyebrow}>Le blog {BRAND.name}</span>
                             <h2 id="articles-title">
                                 {debouncedTerm ? 'Résultats de recherche' : 'À lire en ce moment'}
                             </h2>
@@ -174,7 +175,7 @@ const BlogPage = () => {
                                             className={styles.articleImage}
                                         />
                                     ) : (
-                                        <span className={styles.imageFallback}>DONE TECH</span>
+                                        <span className={styles.imageFallback}>{BRAND.name}</span>
                                     )}
                                     <span className={styles.imageBadge}>À la une</span>
                                 </Link>
@@ -217,7 +218,7 @@ const BlogPage = () => {
                                                         className={styles.articleImage}
                                                     />
                                                 ) : (
-                                                    <span className={styles.imageFallback}>DONE TECH</span>
+                                                    <span className={styles.imageFallback}>{BRAND.name}</span>
                                                 )}
                                             </Link>
                                             <div className={styles.cardBody}>

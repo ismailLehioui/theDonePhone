@@ -8,6 +8,7 @@ import BlogAside from './BlogAside';
 import FBreadCrumb from '../UI/FBreadCrumb';
 import { useGetBlogQuery } from '@/redux/api/blogApi';
 import styles from './BlogDetail.module.css';
+import { BRAND } from '@/constants/brand';
 
 const formatDate = (value: string) => {
     const date = new Date(value);
@@ -68,7 +69,7 @@ const BlogDetail = ({ id }: { id: string }) => {
                             )}
 
                             <div className={styles.content}>
-                                <span className={styles.eyebrow}>Actualités DONE TECH</span>
+                                <span className={styles.eyebrow}>Actualités {BRAND.name}</span>
                                 <h1 className={styles.title}>{data.title}</h1>
 
                                 <div className={styles.metadata}>

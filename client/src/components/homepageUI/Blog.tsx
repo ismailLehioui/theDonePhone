@@ -9,6 +9,7 @@ import { ArrowRightOutlined, CalendarOutlined, UserOutlined } from '@ant-design/
 import { useBlogsQuery } from '@/redux/api/blogApi';
 import { truncate } from '@/helpers/truncate';
 import styles from './Blog.module.css';
+import { BRAND } from '@/constants/brand';
 
 const Blog = () => {
     const { data, isError, isLoading } = useBlogsQuery({ limit: 3 });
@@ -20,7 +21,7 @@ const Blog = () => {
                 <header className={styles.sectionHeader}>
                     <div>
                         <span className={styles.eyebrow}>Conseils & actualités</span>
-                        <h2 className={styles.title}>Le journal DONE TECH</h2>
+                        <h2 className={styles.title}>Le journal {BRAND.name}</h2>
                         <p className={styles.description}>
                             Nouveautés, conseils pratiques et actualités de la boutique.
                         </p>
@@ -81,7 +82,7 @@ const Blog = () => {
                                                 className={styles.articleImage}
                                             />
                                         ) : (
-                                            <span className={styles.imageFallback}>DONE TECH</span>
+                                            <span className={styles.imageFallback}>{BRAND.name}</span>
                                         )}
                                         <span className={styles.imageBadge}>Actualité</span>
                                     </Link>
@@ -96,7 +97,7 @@ const Blog = () => {
                                             )}
                                             <span>
                                                 <UserOutlined aria-hidden="true" />
-                                                {article.user?.name || 'DONE TECH'}
+                                                {article.user?.name || BRAND.name}
                                             </span>
                                         </div>
                                         <h3 className={styles.articleTitle}>

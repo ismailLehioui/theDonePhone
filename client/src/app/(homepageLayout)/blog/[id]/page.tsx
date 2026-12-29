@@ -1,9 +1,10 @@
 import BlogDetail from "@/components/homepageUI/BlogDetail";
 import { Metadata } from "next";
+import { BRAND } from '@/constants/brand';
 
 const metadata: Metadata = {
-    title: 'DONE TECH | Actualités',
-    description: 'Actualités DONE TECH',
+    title: `${BRAND.name} | Actualités`,
+    description: `Actualités ${BRAND.name}`,
   }
 
 const BlogDetailPage = ({ params }: { params: any }) => {

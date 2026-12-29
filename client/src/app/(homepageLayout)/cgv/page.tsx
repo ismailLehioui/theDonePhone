@@ -4,10 +4,11 @@ import { ORDER_PHONE_DISPLAY, ORDER_PHONE_LINK, SHIPPING_FEE } from '@/constants
 import { STORE_LOCATION } from '@/constants/store';
 import { formatPrice } from '@/utils/productPricing';
 import styles from './cgv.module.css';
+import { BRAND } from '@/constants/brand';
 
 export const metadata: Metadata = {
-    title: 'DONE TECH | Conditions générales de vente',
-    description: 'Conditions générales de vente de la boutique en ligne DONE TECH : commande, prix, livraison, paiement à la livraison, retours et garantie.',
+    title: `${BRAND.name} | Conditions générales de vente`,
+    description: `Conditions générales de vente de la boutique en ligne ${BRAND.name} : commande, prix, livraison, paiement à la livraison, retours et garantie.`,
 };
 
 const UPDATED_AT = '19/12/2026';
@@ -17,7 +18,7 @@ const sections = [
         title: '1. Objet',
         body: (
             <p>
-                Les présentes conditions générales de vente (CGV) encadrent les ventes de produits réalisées par DONE TECH
+                Les présentes conditions générales de vente (CGV) encadrent les ventes de produits réalisées par {BRAND.name}{' '}
                 sur son site internet, de la commande à la livraison, au paiement et au service après-vente. Toute commande
                 validée sur le site vaut acceptation complète de ces conditions.
             </p>
@@ -52,7 +53,7 @@ const sections = [
                     vite au <a href={ORDER_PHONE_LINK}>{ORDER_PHONE_DISPLAY}</a>, avant son expédition.
                 </p>
                 <p>
-                    DONE TECH se réserve le droit de refuser une commande anormale ou passée de mauvaise foi, notamment en cas
+                    {BRAND.name} se réserve le droit de refuser une commande anormale ou passée de mauvaise foi, notamment en cas
                     de litige antérieur avec le client.
                 </p>
             </>
@@ -124,7 +125,7 @@ const sections = [
             <p>
                 Les produits bénéficient de la garantie légale contre les vices cachés et de la garantie indiquée sur la
                 fiche produit ou la facture (produits neufs ou d’occasion). En cas de panne ou de défaut, contactez-nous :
-                notre atelier de réparation à Sahloul assure le diagnostic, la réparation, l’échange ou le remboursement
+                notre atelier de réparation à {BRAND.area} assure le diagnostic, la réparation, l’échange ou le remboursement
                 selon les cas couverts.
             </p>
         ),
@@ -144,7 +145,7 @@ const sections = [
         title: '10. Responsabilité',
         body: (
             <p>
-                DONE TECH ne saurait être tenue responsable des dommages résultant d’une mauvaise utilisation des produits,
+                {BRAND.name} ne saurait être tenue responsable des dommages résultant d’une mauvaise utilisation des produits,
                 sauf faute grave de sa part. Les photos des produits sont non contractuelles.
             </p>
         ),
@@ -153,7 +154,7 @@ const sections = [
         title: '11. Propriété intellectuelle',
         body: (
             <p>
-                Les textes, images, logos et éléments graphiques du site sont la propriété de DONE TECH ou de ses partenaires.
+                Les textes, images, logos et éléments graphiques du site sont la propriété de {BRAND.name} ou de ses partenaires.
                 Toute reproduction sans autorisation est interdite.
             </p>
         ),
@@ -162,7 +163,7 @@ const sections = [
         title: '12. Modification des CGV',
         body: (
             <p>
-                DONE TECH peut modifier les présentes CGV à tout moment. Les conditions applicables sont celles en vigueur
+                {BRAND.name} peut modifier les présentes CGV à tout moment. Les conditions applicables sont celles en vigueur
                 à la date de validation de votre commande.
             </p>
         ),
@@ -181,7 +182,7 @@ const sections = [
 const CgvPage = () => (
     <main className={styles.page}>
         <article className={styles.article}>
-            <p className={styles.eyebrow}>DONE TECH</p>
+            <p className={styles.eyebrow}>{BRAND.name}</p>
             <h1>Conditions générales de vente</h1>
             <p className={styles.updated}>Dernière mise à jour : {UPDATED_AT}</p>
 
@@ -195,7 +196,7 @@ const CgvPage = () => (
             <section className={`${styles.section} ${styles.contact}`}>
                 <h2>Contact</h2>
                 <p>
-                    DONE TECH · {STORE_LOCATION.address}
+                    {BRAND.name} · {STORE_LOCATION.address}
                     <br />
                     Téléphone et WhatsApp : <a href={ORDER_PHONE_LINK}>{ORDER_PHONE_DISPLAY}</a>
                     <br />

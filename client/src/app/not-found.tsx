@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import logoDark from "@/assets/logo-dark.png";
+import logoDark from "@/assets/brand/logo.png";
 import PublicFont from "@/components/UI/PublicFont";
 import styles from "./not-found.module.css";
+import { BRAND } from '@/constants/brand';
 
 const quickLinks = [
   { href: "/products", label: "Boutique", icon: "ri-store-2-line" },
@@ -14,8 +15,8 @@ const NotFound = () => {
   return (
     <PublicFont>
       <main className={styles.page}>
-        <Link href="/" className={styles.logo} aria-label="DONE TECH, accueil">
-          <Image src={logoDark} alt="DONE TECH" height={44} priority />
+        <Link href="/" className={styles.logo} aria-label={`${BRAND.name}, accueil`}>
+          <Image src={logoDark} alt={BRAND.name} height={88} priority />
         </Link>
 
         <section className={styles.card}>
@@ -41,8 +42,8 @@ const NotFound = () => {
                 <i className={link.icon} aria-hidden="true" /> {link.label}
               </Link>
             ))}
-            <a href="tel:+21652548570">
-              <i className="ri-phone-line" aria-hidden="true" /> 52 548 570
+            <a href={BRAND.phoneLink}>
+              <i className="ri-phone-line" aria-hidden="true" /> {BRAND.phone}
             </a>
           </nav>
         </section>
