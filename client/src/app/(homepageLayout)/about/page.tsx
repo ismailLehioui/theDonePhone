@@ -15,15 +15,16 @@ import pcImage from '@/assets/img/pc-with-person.webp';
 import repairPenImage from '@/assets/img/repair-pen.jpg';
 import checkPhoneImage from '@/assets/img/smartphone.jpg';
 import diagnosticImage from '@/assets/img/megnify-glass.webp';
-import newrepairByPenImage from '@/assets/img/done_tech_store_1.jpg';
+import newrepairByPenImage from '@/assets/img/pc-with-person_.webp';
 import repairByPenImage from '@/assets/img/repair-by-pen.webp';
 import smartphoneImage from '@/assets/img/repair-phone.jpg';
 import styles from './about.module.css';
+import { BRAND } from '@/constants/brand';
 
 export const metadata: Metadata = {
-    title: 'DONE TECH | À propos',
+    title: `${BRAND.name} | À propos`,
     description:
-        'Découvrez DONE TECH à Sahloul, Sousse : vente de smartphones, accessoires et réparation d’appareils technologiques.',
+        `Découvrez ${BRAND.name} à ${BRAND.city} : vente de smartphones, accessoires et réparation d’appareils technologiques.`,
 };
 
 const expertiseAreas = [
@@ -51,7 +52,7 @@ const expertiseAreas = [
 const advantages = [
     {
         title: 'Un service de proximité',
-        description: 'Une boutique accessible à Sahloul, Sousse.',
+        description: `Une boutique accessible à ${BRAND.city}.`,
         icon: <EnvironmentOutlined aria-hidden="true" />,
     },
     {
@@ -91,9 +92,9 @@ const AboutUs = () => (
                         <span> l’univers de la technologie.</span>
                     </h1>
                     <p className={styles.heroDescription}>
-                        Bienvenue chez <strong>DONE TECH</strong>, votre boutique spécialisée
+                        Bienvenue chez <strong>{BRAND.name}</strong>, votre boutique spécialisée
                         dans la vente de produits électroniques, d’accessoires et la réparation
-                        d’appareils technologiques à Sahloul, Sousse.
+                        d’appareils technologiques à {BRAND.city}.
                     </p>
                     <p className={styles.heroDescription}>
                         Notre objectif : proposer des solutions adaptées à vos besoins, avec
@@ -122,8 +123,8 @@ const AboutUs = () => (
                     <div className={styles.locationBadge}>
                         <EnvironmentOutlined aria-hidden="true" />
                         <span>
-                            <strong>DONE TECH</strong>
-                            Sahloul, Sousse
+                            <strong>{BRAND.name}</strong>
+                            {BRAND.city}
                         </span>
                     </div>
                 </div>
@@ -159,8 +160,8 @@ const AboutUs = () => (
 
             <section className={styles.whySection} aria-labelledby="why-title">
                 <header className={styles.sectionHeading}>
-                    <span className={styles.eyebrow}>L’expérience DONE TECH</span>
-                    <h2 id="why-title">Pourquoi choisir DONE TECH ?</h2>
+                    <span className={styles.eyebrow}>L’expérience {BRAND.name}</span>
+                    <h2 id="why-title">Pourquoi choisir {BRAND.name} ?</h2>
                 </header>
                 <div className={styles.advantagesGrid}>
                     {advantages.map((advantage) => (
@@ -182,7 +183,7 @@ const AboutUs = () => (
                         Nous souhaitons construire une relation durable avec nos clients en
                         privilégiant la satisfaction, la confiance et la qualité du service.
                     </p>
-                    <strong>DONE TECH — Vente · Réparation · Accessoires</strong>
+                    <strong>{BRAND.name} — Vente · Réparation · Accessoires</strong>
                     <span className={styles.signature}>Votre technologie, notre passion !</span>
                 </div>
             </section>

@@ -2,6 +2,7 @@ import FBreadCrumb from "@/components/UI/FBreadCrumb"
 import SubHeader from "@/components/UI/SubHeader"
 import { Button } from "antd"
 import Link from "next/link"
+import { BRAND } from '@/constants/brand';
 
 const InterviewPage = () => {
   return (
@@ -20,7 +21,7 @@ const InterviewPage = () => {
             <div>
               <p className="px-2 mt-2">Meeting With</p>
             </div>
-            <h6 className="px-2">Technicien DONE TECH (<span className="badge text-bg-warning">Alyx</span>)</h6>
+            <h6 className="px-2">Technicien {BRAND.name} (<span className="badge text-bg-warning">Alyx</span>)</h6>
           </div>
 
           <div>
@@ -34,13 +35,13 @@ const InterviewPage = () => {
           </div>
 
           <div>
-            <p><b>Meeting Link</b> : <a style={{ color: "blue" }} href="https://meet.google.com/fiz-offb-juz">https://meet.google.com/fiz-offb-juz</a></p>
+            <p><b>Meeting Link</b> : <a style={{ color: "var(--color-primary-text)" }} href="https://meet.google.com/fiz-offb-juz">https://meet.google.com/fiz-offb-juz</a></p>
           </div>
         </div>
         <div className="card shadow border-0 p-3 m-2 text-start">
           <h5>Adresse : Yasser Arafet, rond-point mosquée Errahmen</h5>
-          <p>Téléphone : 52 548 570</p>
-          <p>Please Before You send your phone follow our <Link href="/" style={{ color: "blue" }}>guideLine</Link></p>
+          <p>Téléphone : {BRAND.phone}</p>
+          <p>Please Before You send your phone follow our <Link href="/" style={{ color: "var(--color-primary-text)" }}>guideLine</Link></p>
         </div>
       </div>
 

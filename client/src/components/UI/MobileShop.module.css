@@ -13,9 +13,9 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     border-top: 1px solid var(--color-border-soft);
-    background: rgb(255 255 255 / 97%);
+    background: rgb(var(--color-surface-rgb) / 97%);
     padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
-    box-shadow: 0 -6px 18px rgb(32 29 21 / 6%);
+    box-shadow: 0 -6px 18px rgb(var(--color-text-rgb) / 6%);
     backdrop-filter: blur(12px);
   }
 }

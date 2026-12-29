@@ -2,7 +2,7 @@
 
 import { message } from "antd";
 import { ArrowLeftOutlined, CheckCircleFilled } from "@ant-design/icons";
-import logo from "@/assets/logo-dark.png";
+import logo from "@/assets/brand/logo.png";
 import Image from "next/image";
 import FormInput from "@/components/Forms/FormInput";
 import { SubmitHandler } from "react-hook-form";
@@ -16,6 +16,7 @@ import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google';
 import { useGoogleLoginMutation } from '@/redux/api/authApi';
 // Same look as the sign-up page.
 import styles from "../SignUp/signup.module.css";
+import { BRAND } from '@/constants/brand';
 
 const benefits = [
     "Retrouvez votre panier et vos favoris",
@@ -79,8 +80,8 @@ const LoginPage = () => {
       <GoogleOAuthProvider clientId={googleClientId || ''} locale="fr">
         <main className={styles.page}>
             <aside className={styles.brandPanel}>
-                <Link href="/" className={styles.logoLink} aria-label="DONE TECH, accueil">
-                    <Image src={logo} alt="DONE TECH" width={150} height={77} priority />
+                <Link href="/" className={styles.logoLink} aria-label={`${BRAND.name}, accueil`}>
+                    <Image src={logo} alt={BRAND.name} width={120} height={120} priority />
                 </Link>
                 <div className={styles.brandText}>
                     <span className={styles.eyebrow}>Content de vous revoir</span>
@@ -94,7 +95,7 @@ const LoginPage = () => {
                         ))}
                     </ul>
                 </div>
-                <p className={styles.brandFoot}>Sahloul, Sousse · 52 548 570</p>
+                <p className={styles.brandFoot}>{BRAND.city} · {BRAND.phone}</p>
             </aside>
 
             <section className={styles.formPanel}>
@@ -102,11 +103,11 @@ const LoginPage = () => {
                     <Link href="/" className={styles.backLink}>
                         <ArrowLeftOutlined aria-hidden="true" /> Retour à la boutique
                     </Link>
-                    <Link href="/" className={styles.mobileLogo} aria-label="DONE TECH, accueil">
-                        <Image src={logo} alt="DONE TECH" width={110} height={56} />
+                    <Link href="/" className={styles.mobileLogo} aria-label={`${BRAND.name}, accueil`}>
+                        <Image src={logo} alt={BRAND.name} width={96} height={96} />
                     </Link>
                     <h1 className={styles.title}>Se connecter</h1>
-                    <p className={styles.subtitle}>Accédez à votre compte DONE TECH.</p>
+                    <p className={styles.subtitle}>Accédez à votre compte {BRAND.name}.</p>
 
                     {googleClientId && (
                         <>

@@ -4,30 +4,10 @@ import Contents from "@/components/UI/Content";
 import SideBar from "@/components/UI/Sidebar";
 import { isLoggedIn } from "@/service/auth.service";
 import { isAppHydrated } from "@/lib/hydration";
-import { ConfigProvider, Layout, ThemeConfig } from "antd";
+import { Layout } from "antd";
 import DashboardSkeleton from "@/components/UI/DashboardSkeleton";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { colors, radius } from "@/styles/theme";
-
-/** Same palette as the storefront: black primary actions, warm greys, gold accents. */
-const dashboardTheme: ThemeConfig = {
-  token: {
-    colorPrimary: colors.text,
-    colorLink: colors.primaryText,
-    colorLinkHover: colors.primaryTextHover,
-    borderRadius: radius.md,
-    colorBorder: colors.border,
-    colorBorderSecondary: colors.borderSubtle,
-    colorBgLayout: colors.bg,
-  },
-  components: {
-    Button: { primaryShadow: "none", fontWeight: 600 },
-    Table: { headerBg: colors.tableHeaderBg, headerColor: colors.textMuted, rowHoverBg: colors.primarySofter },
-    Card: { borderRadiusLG: radius.lg },
-    Tag: { borderRadiusSM: 999 },
-  },
-};
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const isUserLoggedIn = isLoggedIn();
@@ -49,7 +29,6 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   }
 
   return (
-    <ConfigProvider theme={dashboardTheme}>
     <Layout hasSider style={{ minHeight: '100vh' }}>
       <SideBar
         mobileOpen={mobileSidebarOpen}
@@ -59,7 +38,6 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
         {children}
       </Contents>
     </Layout>
-    </ConfigProvider>
   )
 }
 

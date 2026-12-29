@@ -1,9 +1,10 @@
 import SignUP from "@/components/SignUp/signup";
 import { Metadata } from "next";
+import { BRAND } from '@/constants/brand';
 
 export const metadata: Metadata = {
-    title: 'DONE TECH | Inscription',
-    description: 'Créer un compte DONE TECH',
+    title: `${BRAND.name} | Inscription`,
+    description: `Créer un compte ${BRAND.name}`,
   }
 const SignUpPage = () => {
     return (

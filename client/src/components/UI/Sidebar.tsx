@@ -5,7 +5,7 @@ import { Drawer, Layout, Menu } from "antd";
 import { sidebarItems } from "@/constants/sidebarItems";
 import Image from "next/image";
 import avatar from "@/assets/avatar.jpg";
-import logo from "@/assets/logo-dark.png";
+import logo from "@/assets/brand/logo.png";
 import { getUserInfo } from "@/service/auth.service";
 import { useCustomerQuery } from "@/redux/api/customersApi";
 import Link from "next/link";
@@ -13,6 +13,7 @@ import { USER_ROLE } from "@/constants/role";
 import { UserOutlined } from "@ant-design/icons";
 import { usePathname } from "next/navigation";
 import styles from "./Sidebar.module.css";
+import { BRAND } from '@/constants/brand';
 
 const { Sider } = Layout;
 
@@ -47,12 +48,12 @@ const SideBar = ({ mobileOpen, onMobileClose }: SideBarProps) => {
 
     const renderSidebarContent = (isCollapsed: boolean) => (
         <>
-            <Link href="/" className={styles.brand} onClick={onMobileClose} aria-label="DONE TECH, accueil">
+            <Link href="/" className={styles.brand} onClick={onMobileClose} aria-label={`${BRAND.name}, accueil`}>
                 {isCollapsed ? (
-                    <span className={styles.brandMark}>D</span>
+                    <span className={styles.brandMark}>{BRAND.monogram}</span>
                 ) : (
                     <>
-                        <Image src={logo} alt="DONE TECH" width={104} height={53} className={styles.logo} />
+                        <Image src={logo} alt={BRAND.name} width={64} height={64} className={styles.logo} />
                         <small className={styles.brandText}>{isAdmin ? "Administration" : "Espace client"}</small>
                     </>
                 )}
@@ -72,7 +73,7 @@ const SideBar = ({ mobileOpen, onMobileClose }: SideBarProps) => {
                     <div className={styles.profileDetails}>
                         <h2 className={styles.name}>{displayName}</h2>
                         <p className={styles.email} title={data?.email || undefined}>
-                            {data?.email || "Bienvenue chez DONE TECH"}
+                            {data?.email || `Bienvenue chez ${BRAND.name}`}
                         </p>
                         <span className={styles.roleBadge}>
                             {isAdmin ? "Administrateur" : "Client"}

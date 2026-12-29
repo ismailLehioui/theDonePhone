@@ -57,14 +57,14 @@
     border-radius: var(--radius-lg);
     background: var(--color-surface);
     padding: 26px;
-    box-shadow: 0 14px 34px -22px rgb(32 29 21 / 35%);
+    box-shadow: 0 14px 34px -22px rgb(var(--color-text-rgb) / 35%);
 }
 
 .quoteMark {
     position: absolute;
     top: 4px;
     right: 20px;
-    color: rgba(255, 196, 0, 0.28);
+    color: rgb(var(--color-primary-rgb) / 28%);
     font-family: Georgia, serif;
     font-size: 92px;
     line-height: 1;

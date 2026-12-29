@@ -10,6 +10,7 @@ import Image from 'next/image';
 import avatar from '@/assets/avatar.jpg';
 import { useReviewsQuery } from '@/redux/api/reviewsApi';
 import styles from './Testimonial.module.css';
+import { BRAND } from '@/constants/brand';
 
 const Testimonial = () => {
     const { data, isError, isLoading } = useReviewsQuery({ limit: 10 });
@@ -22,7 +23,7 @@ const Testimonial = () => {
                     <span className={styles.eyebrow}>La parole à nos clients</span>
                     <h2 className={styles.title}>Ils nous font confiance</h2>
                     <p className={styles.description}>
-                        Découvrez les retours de nos clients après leur passage chez DONE TECH.
+                        Découvrez les retours de nos clients après leur passage chez {BRAND.name}.
                     </p>
                 </header>
 
@@ -77,7 +78,7 @@ const Testimonial = () => {
                                             className={styles.reviewerAvatar}
                                         />
                                         <div className={styles.reviewerDetails}>
-                                            <strong>{review.user?.name || 'Client DONE TECH'}</strong>
+                                            <strong>{review.user?.name || `Client ${BRAND.name}`}</strong>
                                             <span>Client</span>
                                         </div>
                                     </div>

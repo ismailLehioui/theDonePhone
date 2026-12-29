@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import repairImage from '@/assets/homepage/phone repair.png';
 import styles from './IntroPage.module.css';
+import { BRAND } from '@/constants/brand';
 
 const highlights = [
     'Smartphones, tablettes, PC et Mac',
@@ -24,13 +25,13 @@ const IntroPage = () => (
             </div>
 
             <div className={styles.content}>
-                <span className={styles.eyebrow}>Bienvenue chez DONE TECH</span>
+                <span className={styles.eyebrow}>Bienvenue chez {BRAND.name}</span>
                 <h2 id="welcome-title">
                     La technologie, <span>en toute simplicité.</span>
                 </h2>
                 <p className={styles.description}>
                     Besoin d’un nouvel appareil, d’un accessoire ou d’aide pour une
-                    réparation ? DONE TECH vous accompagne avec des solutions adaptées
+                    réparation ? {BRAND.name} vous accompagne avec des solutions adaptées
                     à votre quotidien.
                 </p>
 
@@ -44,7 +45,7 @@ const IntroPage = () => (
                 </ul>
 
                 <Link href="/about" className={styles.aboutLink}>
-                    En savoir plus sur DONE TECH
+                    En savoir plus sur {BRAND.name}
                     <ArrowRightOutlined aria-hidden="true" />
                 </Link>
             </div>

@@ -11,6 +11,7 @@ import { Product } from "@/types/products";
 import styles from "./products.module.css";
 
 import ProductCard from "@/components/homepageUI/ProductCard";
+import { BRAND } from '@/constants/brand';
 
 export default function ProductsPage() {
     const router = useRouter();
@@ -329,7 +330,7 @@ export default function ProductsPage() {
                                                 Effacer les filtres
                                             </button>
                                         )}
-                                        <a href="tel:+21652548570" className={styles.emptyContact}>
+                                        <a href={BRAND.phoneLink} className={styles.emptyContact}>
                                             <PhoneOutlined aria-hidden="true" />
                                             Nous contacter
                                         </a>

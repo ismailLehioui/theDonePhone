@@ -121,9 +121,9 @@
     position: absolute;
     top: 14px;
     left: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgb(var(--color-surface-rgb) / 30%);
     border-radius: var(--radius-pill);
-    background: rgba(17, 17, 17, 0.78);
+    background: rgb(var(--color-text-rgb) / 78%);
     padding: 6px 11px;
     color: var(--color-primary-hover);
     font-size: 11px;

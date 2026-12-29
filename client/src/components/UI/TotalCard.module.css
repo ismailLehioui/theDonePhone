@@ -14,7 +14,7 @@
   border: 1px solid transparent;
   border-radius: 15px;
   padding: 18px;
-  box-shadow: 0 8px 22px rgba(25, 25, 25, 0.07);
+  box-shadow: 0 8px 22px rgb(var(--color-text-rgb) / 7%);
 }
 
 .gold {
@@ -83,7 +83,7 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.28);
+  background: rgb(var(--color-surface-rgb) / 28%);
   font-size: 23px;
 }
 

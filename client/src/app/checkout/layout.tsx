@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import PublicFont from '@/components/UI/PublicFont';
+import { BRAND } from '@/constants/brand';
 
 export const metadata: Metadata = {
-    title: 'DONE TECH | Commande',
+    title: `${BRAND.name} | Commande`,
     robots: { index: false, follow: false },
 };
 

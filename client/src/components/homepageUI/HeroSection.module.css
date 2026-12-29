@@ -13,10 +13,10 @@
     border-radius: var(--radius-xl);
     border: 1px solid var(--color-primary-soft);
     background:
-        radial-gradient(circle at 75% 45%, rgb(255 207 58 / 38%), transparent 36%),
-        radial-gradient(circle at 0% 100%, rgb(255 224 150 / 45%), transparent 42%),
+        radial-gradient(circle at 75% 45%, rgb(var(--color-primary-rgb) / 38%), transparent 36%),
+        radial-gradient(circle at 0% 100%, rgb(var(--color-primary-rgb) / 45%), transparent 42%),
         linear-gradient(120deg, var(--color-surface) 0%, var(--color-primary-softer) 50%, var(--color-primary-soft) 100%);
-    box-shadow: 0 24px 50px -32px rgb(148 112 0 / 45%);
+    box-shadow: 0 24px 50px -32px rgb(var(--color-primary-text-rgb) / 45%);
     touch-action: pan-y; /* vertical scroll stays native, horizontal swipes change slide */
 }
 
@@ -25,8 +25,8 @@
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgb(148 112 0 / 6%) 1px, transparent 1px),
-        linear-gradient(90deg, rgb(148 112 0 / 6%) 1px, transparent 1px);
+        linear-gradient(rgb(var(--color-primary-text-rgb) / 6%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--color-primary-text-rgb) / 6%) 1px, transparent 1px);
     background-size: 44px 44px;
     content: "";
     mask-image: linear-gradient(90deg, transparent 0%, var(--color-text-strong) 45%, transparent 100%);
@@ -155,7 +155,7 @@
 
 .secondaryCta {
     border-radius: var(--radius-pill);
-    border: 1px solid rgb(23 23 23 / 22%);
+    border: 1px solid rgb(var(--color-text-rgb) / 22%);
     padding: 13px 22px;
     color: var(--color-text);
     font-size: 15px;
@@ -165,7 +165,7 @@
 
 .secondaryCta:hover {
     border-color: var(--color-text);
-    background: rgb(23 23 23 / 5%);
+    background: rgb(var(--color-text-rgb) / 5%);
     color: var(--color-text);
 }
 
@@ -259,7 +259,7 @@
     overflow: hidden;
     border: 0;
     border-radius: var(--radius-pill);
-    background: rgb(23 23 23 / 12%);
+    background: rgb(var(--color-text-rgb) / 12%);
     cursor: pointer;
     padding: 0;
 }
@@ -303,7 +303,7 @@
     width: 42px;
     height: 42px;
     place-items: center;
-    border: 1px solid rgb(23 23 23 / 18%);
+    border: 1px solid rgb(var(--color-text-rgb) / 18%);
     border-radius: 50%;
     background: var(--color-surface);
     color: var(--color-text);

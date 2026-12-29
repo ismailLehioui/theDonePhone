@@ -51,7 +51,7 @@ const FormInput = ({
                     )
                 }
             />
-            <small style={{ color: "red" }}>{errorMessage}</small>
+            <small style={{ color: "var(--color-error)" }}>{errorMessage}</small>
         </>
     );
 };

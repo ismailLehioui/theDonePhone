@@ -25,7 +25,7 @@
 .shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgb(20 20 28 / 70%) 0%, rgb(20 20 28 / 20%) 45%, transparent 70%);
+    background: linear-gradient(180deg, rgb(var(--color-text-rgb) / 70%) 0%, rgb(var(--color-text-rgb) / 20%) 45%, transparent 70%);
 }
 
 .badge {

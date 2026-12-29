@@ -17,7 +17,7 @@
     border: 1px solid var(--color-primary-soft);
     border-radius: 1.25rem;
     background: linear-gradient(120deg, var(--color-surface) 0%, var(--color-primary-softer) 58%, var(--color-primary-soft) 100%);
-    box-shadow: 0 1rem 2.5rem rgb(70 55 10 / 6%);
+    box-shadow: 0 1rem 2.5rem rgb(var(--color-text-rgb) / 6%);
 }
 
 .heroCopy {
@@ -91,7 +91,7 @@
 .secondaryAction {
     color: var(--color-text);
     border-color: var(--color-border);
-    background: rgb(255 255 255 / 70%);
+    background: rgb(var(--color-surface-rgb) / 70%);
 }
 
 .secondaryAction:hover {
@@ -124,11 +124,11 @@
     width: fit-content;
     max-width: calc(100% - 2rem);
     padding: 0.8rem 1rem;
-    border: 1px solid rgb(255 255 255 / 70%);
+    border: 1px solid rgb(var(--color-surface-rgb) / 70%);
     border-radius: 0.7rem;
     color: var(--color-text-muted);
-    background: rgb(255 255 255 / 92%);
-    box-shadow: 0 0.5rem 1.5rem rgb(17 17 17 / 8%);
+    background: rgb(var(--color-surface-rgb) / 92%);
+    box-shadow: 0 0.5rem 1.5rem rgb(var(--color-text-rgb) / 8%);
     font-size: 0.85rem;
 }
 
@@ -184,7 +184,7 @@
     border: 1px solid var(--color-border-soft);
     border-radius: 1rem;
     background: var(--color-surface);
-    box-shadow: 0 0.7rem 1.8rem rgb(17 17 17 / 4%);
+    box-shadow: 0 0.7rem 1.8rem rgb(var(--color-text-rgb) / 4%);
 }
 
 .iconBadge,
@@ -283,7 +283,7 @@
     border: 1px solid var(--color-primary-border);
     border-radius: 50%;
     color: var(--color-primary-text);
-    background: rgb(255 255 255 / 70%);
+    background: rgb(var(--color-surface-rgb) / 70%);
     font-size: clamp(1.6rem, 4vw, 2.5rem);
     font-weight: 700;
 }

@@ -1,9 +1,10 @@
 import ContactUs from '@/components/homepageUI/ContactUs';
 import { Metadata } from 'next';
+import { BRAND } from '@/constants/brand';
 
 export const metadata: Metadata = {
-  title: 'DONE TECH | Contact',
-  description: 'Contactez DONE TECH par téléphone, adresse ou WhatsApp pour vos questions et demandes de réparation.',
+  title: `${BRAND.name} | Contact`,
+  description: `Contactez ${BRAND.name} par téléphone, adresse ou WhatsApp pour vos questions et demandes de réparation.`,
 }
 
 const ContactPage = () => {

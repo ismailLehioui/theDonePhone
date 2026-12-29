@@ -14,6 +14,7 @@ import { AddToCartButton, BuyNowButton, FavoriteButton } from "@/components/home
 
 import { formatPrice, getActivePromo } from "@/utils/productPricing";
 import { shopFont } from "@/utils/fonts";
+import { BRAND } from '@/constants/brand';
 
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {
     const { data: product, isLoading, isError } = useGetProductQuery(params.slug);
@@ -168,9 +169,9 @@ function ProductDetails({
                 {available ? (
                     <BuyNowButton product={product} className={styles.orderButton} />
                 ) : (
-                    <a href="tel:+21652548570" className={styles.orderButton}>
+                    <a href={BRAND.phoneLink} className={styles.orderButton}>
                         <PhoneOutlined aria-hidden="true" />
-                        Demander la disponibilité · 52 548 570
+                        Demander la disponibilité · {BRAND.phone}
                     </a>
                 )}
 

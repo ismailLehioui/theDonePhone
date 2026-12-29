@@ -16,6 +16,7 @@ import Link from 'next/link';
 import Swal from 'sweetalert2';
 import styles from './appointment.module.css';
 import { STORE_MAPS_URL } from "@/constants/store";
+import { BRAND } from '@/constants/brand';
 
 const issueTranslations: Record<string, string> = {
     'Screen Damage': 'Écran cassé ou endommagé',
@@ -229,9 +230,9 @@ const GetAppointment = () => {
                                 <section className={styles.contactCard}>
                                     <h2>Besoin d’un conseil ?</h2>
                                     <p>Notre équipe est à votre écoute.</p>
-                                    <a className={styles.contactLink} href="tel:+21652548570">
+                                    <a className={styles.contactLink} href={BRAND.phoneLink}>
                                         <PhoneOutlined aria-hidden="true" />
-                                        +216 52 548 570
+                                        {BRAND.phoneIntl}
                                         <ArrowRightOutlined aria-hidden="true" />
                                     </a>
                                     <a

@@ -4,7 +4,7 @@ import { CheckCircleFilled, DownOutlined, LockOutlined, ShoppingOutlined, UpOutl
 import Image from 'next/image';
 import Link from 'next/link';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import logoDark from '@/assets/logo-dark.png';
+import logoDark from '@/assets/brand/logo.png';
 import { formatOrderNumber, GOVERNORATES, ORDER_PHONE_DISPLAY, ORDER_PHONE_LINK, SHIPPING_FEE } from '@/constants/shop';
 import { useCreateShopOrderMutation, ShopOrder } from '@/redux/api/shopOrdersApi';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
@@ -12,6 +12,7 @@ import { CartLine, clearCart } from '@/redux/slice/shopSlice';
 import { getUserInfo } from '@/service/auth.service';
 import { formatPrice } from '@/utils/productPricing';
 import styles from './checkout.module.css';
+import { BRAND } from '@/constants/brand';
 
 type Field = 'email' | 'phone' | 'firstName' | 'lastName' | 'address' | 'city' | 'governorate' | 'postalCode' | 'note';
 const emptyForm: Record<Field, string> = {
@@ -124,8 +125,8 @@ const CheckoutPage = () => {
 
     const header = (
         <header className={styles.header}>
-            <Link href="/" aria-label="DONE TECH, accueil">
-                <Image src={logoDark} alt="DONE TECH" width={120} height={62} priority />
+            <Link href="/" aria-label={`${BRAND.name}, accueil`}>
+                <Image src={logoDark} alt={BRAND.name} width={64} height={64} priority />
             </Link>
             <Link href="/products" className={styles.headerLink}><ShoppingOutlined /> Boutique</Link>
         </header>

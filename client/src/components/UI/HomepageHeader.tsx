@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image';
-import logoDark from '@/assets/logo-dark.png';
+import logoDark from '@/assets/brand/logo.png';
 import Link from 'next/link';
 import { Dropdown, MenuProps } from 'antd';
 import {
@@ -28,6 +28,7 @@ import useShopPersistence from '@/redux/hooks/useShopPersistence';
 import dynamic from 'next/dynamic';
 import type { ShopPanel } from './MobileShop';
 import styles from './HomepageHeader.module.css';
+import { BRAND } from '@/constants/brand';
 
 // Bottom bar + drawers (antd Drawer, Slider, InputNumber): own chunk, rendered on the client only.
 // The bar is position: fixed, so loading it after hydration causes no layout shift.
@@ -275,14 +276,14 @@ export default function HomepageHeader() {
         <Link
           href="/"
           className={styles.brand}
-          aria-label="DONE TECH, accueil"
+          aria-label={`${BRAND.name}, accueil`}
           onClick={() => setIsMenuOpen(false)}
         >
           <Image
             src={logoDark}
-            width={140}
+            width={72}
             height={72}
-            alt="DONE TECH"
+            alt={BRAND.name}
             priority
             className={styles.logo}
           />
@@ -342,7 +343,7 @@ export default function HomepageHeader() {
                         <Link href="/products" className={styles.megaFeature}>
                           <span className={styles.megaFeatureIcon}><AppstoreOutlined aria-hidden="true" /></span>
                           <strong>Tous les produits</strong>
-                          <small>Tout le catalogue DONE TECH</small>
+                          <small>Tout le catalogue {BRAND.name}</small>
                           <span className={styles.megaFeatureCta}>
                             Découvrir <ArrowRightOutlined aria-hidden="true" />
                           </span>

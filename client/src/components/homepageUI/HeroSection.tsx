@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useGetAnnouncementsQuery } from '@/redux/api/announcementsApi';
 import { Announcement } from '@/types/announcements';
 import styles from './HeroSection.module.css';
+import { BRAND } from '@/constants/brand';
 
 const AUTOPLAY_MS = 6000;
 
@@ -79,7 +80,7 @@ const HeroSection = ({ initialAnnouncements }: { initialAnnouncements?: Announce
         <section
             className={styles.hero}
             aria-roledescription="carrousel"
-            aria-label="Annonces DONE TECH"
+            aria-label={`Annonces ${BRAND.name}`}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
@@ -95,7 +96,7 @@ const HeroSection = ({ initialAnnouncements }: { initialAnnouncements?: Announce
                         aria-hidden={index !== active}
                     >
                         <div className={styles.content}>
-                            <span className={styles.kicker}>DONE TECH · Offre du moment</span>
+                            <span className={styles.kicker}>{BRAND.name} · Offre du moment</span>
                             {index === 0 ? (
                                 <h1 className={styles.title}>{announcement.title}</h1>
                             ) : (
